@@ -26,11 +26,19 @@ const HRSidebar = () => {
     location.pathname.startsWith("/hr/tasks") ||
     location.pathname.startsWith("/hr/exit");
 
+  // Logic to check if any Payroll sub-route is active
+  const isPayrollActive = location.pathname.startsWith("/hr/payroll/");
+
   const [empOpen, setEmpOpen] = useState(isEmployeeActive);
+  const [payrollOpen, setPayrollOpen] = useState(isPayrollActive);
 
   useEffect(() => {
     setEmpOpen(isEmployeeActive);
   }, [isEmployeeActive]);
+
+  useEffect(() => {
+    setPayrollOpen(isPayrollActive);
+  }, [isPayrollActive]);
 
   return (
     <div className="sidebar">
@@ -63,7 +71,7 @@ const HRSidebar = () => {
           <FaChevronDown className={`chevron ${empOpen ? "open" : ""}`} />
         </div>
 
-        {/* SUBMENU */}
+        {/* SUBMENU - EMPLOYEE */}
         <div className={`submenu ${empOpen ? "open" : ""}`}>
           <NavLink
             to="/hr/employees"
@@ -120,16 +128,63 @@ const HRSidebar = () => {
           </NavLink>
         </div>
 
-        {/* PAYROLL */}
-        <NavLink
-          to="/hr/payroll"
-          className={({ isActive }) =>
-            `sidebar-item ${isActive ? "active" : ""}`
-          }
+        {/* PAYROLL - NOW A DROPDOWN */}
+        <div
+          className={`sidebar-item dropdown ${
+            isPayrollActive ? "active" : ""
+          }`}
+          onClick={() => setPayrollOpen((prev) => !prev)}
         >
-          <FaMoneyBill className="icon" />
-          Payroll
-        </NavLink>
+          <div className="dropdown-title">
+            <FaMoneyBill className="icon" />
+            Payroll
+          </div>
+          <FaChevronDown className={`chevron ${payrollOpen ? "open" : ""}`} />
+        </div>
+
+        {/* SUBMENU - PAYROLL REPLICATION */}
+        <div className={`submenu ${payrollOpen ? "open" : ""}`}>
+          <NavLink
+            to="/hr/payroll/process"
+            className={({ isActive }) =>
+              `submenu-item ${isActive ? "active" : ""}`
+            }
+          >
+            Process Payroll
+          </NavLink>
+          <NavLink
+            to="/hr/payroll/approvals"
+            className={({ isActive }) =>
+              `submenu-item ${isActive ? "active" : ""}`
+            }
+          >
+            Approvals
+          </NavLink>
+          <NavLink
+            to="/hr/payroll/release"
+            className={({ isActive }) =>
+              `submenu-item ${isActive ? "active" : ""}`
+            }
+          >
+            Salary Release
+          </NavLink>
+          <NavLink
+            to="/hr/payroll/reports"
+            className={({ isActive }) =>
+              `submenu-item ${isActive ? "active" : ""}`
+            }
+          >
+            Reports
+          </NavLink>
+          <NavLink
+            to="/hr/payroll/salarystructure"
+            className={({ isActive }) =>
+              `submenu-item ${isActive ? "active" : ""}`
+            }
+          >
+            Salary Structure
+          </NavLink>
+        </div>
 
         {/* REPORTS */}
         <NavLink
